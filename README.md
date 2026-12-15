@@ -2,13 +2,13 @@
 
 **Entdecke, was du weißt. Erkenne, was du als Nächstes lernen kannst.**
 
-<p align="center">
-  <img src="https://i.imgur.com/l62S2Cq.jpeg" alt="Word Matching Review setup" width="900">
-</p>
-
 Knowledge Atlas ist eine vollständig lokal nutzbare Lernanwendung, die interaktive 3D-Wissensnetze, persönliche Notizen und Spaced Repetition vereint. Statt einer starren Reihenfolge von Karteikarten erkundest du selbst die Zusammenhänge zwischen Wissenselementen und entscheidest, was du als Nächstes lernen möchtest.
 
 Ursprünglich als Lernwerkzeug für japanische Kanji entwickelt, eignet sich die Anwendung mittlerweile für beliebige Wissensgebiete.
+
+<p align="center">
+  <img src="https://i.imgur.com/l62S2Cq.jpeg" alt="Word Matching Review setup" width="900">
+</p>
 
 ## Funktionen
 
