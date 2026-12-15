@@ -7,7 +7,7 @@ Knowledge Atlas ist eine vollständig lokal nutzbare Lernanwendung, die interakt
 Ursprünglich als Lernwerkzeug für japanische Kanji entwickelt, eignet sich die Anwendung mittlerweile für beliebige Wissensgebiete.
 
 <p align="center">
-  <img src="https://i.imgur.com/l62S2Cq.jpeg" alt="Word Matching Review setup" width="900">
+  <img src="https://i.imgur.com/l62S2Cq.jpeg" alt="Word Matching Review setup" width="1000">
 </p>
 
 ## Funktionen
