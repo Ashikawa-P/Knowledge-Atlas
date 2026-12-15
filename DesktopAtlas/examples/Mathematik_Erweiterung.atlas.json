@@ -1,0 +1,26 @@
+{
+  "format": "knowledge-atlas",
+  "version": 1,
+  "networkKey": "mathematik-beispiel-v1",
+  "name": "Mathematik",
+  "nodes": [
+    {
+      "id": "logprodukt",
+      "anchor": "logₐ(x·y)",
+      "summary": "Für a>0, a≠1 und x,y>0 gilt logₐ(x·y)=logₐ(x)+logₐ(y).",
+      "markdown": "Verwendet [[logarithmus]] und [[multiplikation]]."
+    }
+  ],
+  "edges": [
+    {
+      "source": "logprodukt",
+      "target": "logarithmus",
+      "kind": "prerequisite"
+    },
+    {
+      "source": "logprodukt",
+      "target": "multiplikation",
+      "kind": "part"
+    }
+  ]
+}
