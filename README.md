@@ -80,12 +80,4 @@ Bei Änderungen an der Oberfläche sind die Assets beider Projekte synchron zu h
 
 ## Stand der Veröffentlichung
 
-Version 1.0.0 bringt den Funktionsumfang von Android 0.6.2 auf Windows und Linux. Das Linux-Paket und die zentralen Desktop-Arbeitsabläufe wurden getestet. Der Windows-Starter wurde plattformübergreifend kompiliert, jedoch noch nicht auf einem echten Windows-System ausgeführt. Die Android-Anwendung wurde kompiliert, für Tests signiert und mit einer simulierten Bridge geprüft; ein physischer Gerätetest steht noch aus.
-
-## Mitwirken
-
-Fehlermeldungen und Verbesserungsvorschläge sind willkommen. Hinweise findest du in [CONTRIBUTING.md](CONTRIBUTING.md). Bei Korrekturen der Kanji-Strukturen bitte die betroffenen Zeichen und die gewünschte Zerlegung angeben.
-
-## Lizenzen und Danksagungen
-
-Die mitgelieferten Fremdlizenzen und Quellen sind in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) sowie den jeweiligen Lizenzdateien im Quellcode dokumentiert. Die Lizenz für den eigenen Anwendungscode muss vor der Veröffentlichung vom Repository-Inhaber festgelegt werden. Drittmaterialien behalten ihre jeweiligen Lizenzen.
+Version 1.0.0 bringt den Funktionsumfang von Android 0.6.2 auf Windows und Linux. Das Linux-Paket und die zentralen Desktop-Arbeitsabläufe wurden getestet. Der Windows-Starter wurde plattformübergreifend kompiliert, jedoch noch nicht auf einem echten Windows-System ausgeführt. Die Android-Anwendung wurde kompiliert, für Tests signiert und mit einer simulierten Bridge geprüft.
