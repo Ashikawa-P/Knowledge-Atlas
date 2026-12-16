@@ -1,0 +1,93 @@
+{
+  "format": "knowledge-atlas",
+  "version": 1,
+  "name": "Mathematik",
+  "nodes": [
+    {
+      "id": "multiplikation",
+      "anchor": "Multiplikation",
+      "summary": "Multiplikation ist eine Rechenoperation, die unter anderem wiederholte Addition natürlicher Zahlen beschreibt.",
+      "markdown": "Beispiel: 3 · 4 = 12."
+    },
+    {
+      "id": "division",
+      "anchor": "Division",
+      "summary": "Die Division ist die Umkehrung der Multiplikation, sofern der Divisor nicht null ist.",
+      "markdown": "Beispiel: 12 / 3 = 4."
+    },
+    {
+      "id": "potenz",
+      "anchor": "Potenz aⁿ",
+      "summary": "Für eine positive ganze Zahl n bezeichnet aⁿ das Produkt aus n Faktoren a.",
+      "markdown": "Beispiel: 2³ = 2 · 2 · 2 = 8.\n\nPotenzen lassen sich für geeignete Basen auf weitere Exponenten erweitern."
+    },
+    {
+      "id": "logarithmus",
+      "anchor": "Logarithmus logₐ(x)",
+      "summary": "Der Logarithmus zur Basis a>0, a≠1 liefert den Exponenten, zu dem a potenziert x>0 ergibt.",
+      "markdown": "log₂(8) = 3, denn 2³ = 8.\n\nSiehe [[potenz]]."
+    },
+    {
+      "id": "ln",
+      "anchor": "Natürlicher Logarithmus ln(x)",
+      "summary": "Der natürliche Logarithmus ist der Logarithmus zur Basis e.",
+      "markdown": "ln(e) = 1.\n\nFür x>0 und reelle t gilt ln(xᵗ) = t · ln(x)."
+    },
+    {
+      "id": "zinseszins",
+      "anchor": "Kₜ = K₀ · (1+i)ᵗ",
+      "summary": "Die Zinseszinsformel berechnet das Kapital nach t Perioden bei konstantem Zinssatz i ohne weitere Zu- oder Abflüsse.",
+      "markdown": "K₀: Anfangskapital\n\nKₜ: Endkapital\n\ni: Zinssatz pro Periode als Dezimalzahl\n\nt: Anzahl der Perioden."
+    },
+    {
+      "id": "laufzeit",
+      "anchor": "t = ln(Kₜ/K₀) / ln(1+i)",
+      "summary": "Die Formel berechnet die Laufzeit aus dem Kapitalverhältnis und dem konstanten Zinssatz, sofern Kₜ,K₀>0, i>−1 und i≠0.",
+      "markdown": "Aus [[zinseszins]] folgt Kₜ/K₀ = (1+i)ᵗ.\n\nLogarithmieren ergibt ln(Kₜ/K₀) = t · ln(1+i).\n\nDurch ln(1+i) teilen."
+    }
+  ],
+  "edges": [
+    {
+      "source": "division",
+      "target": "multiplikation",
+      "kind": "prerequisite"
+    },
+    {
+      "source": "potenz",
+      "target": "multiplikation",
+      "kind": "part"
+    },
+    {
+      "source": "logarithmus",
+      "target": "potenz",
+      "kind": "prerequisite"
+    },
+    {
+      "source": "ln",
+      "target": "logarithmus",
+      "kind": "prerequisite"
+    },
+    {
+      "source": "zinseszins",
+      "target": "potenz",
+      "kind": "part"
+    },
+    {
+      "source": "laufzeit",
+      "target": "zinseszins",
+      "kind": "prerequisite"
+    },
+    {
+      "source": "laufzeit",
+      "target": "ln",
+      "kind": "part"
+    },
+    {
+      "source": "laufzeit",
+      "target": "division",
+      "kind": "part"
+    }
+  ],
+  "networkKey": "mathematik-beispiel-v1",
+  "icon": "∑"
+}

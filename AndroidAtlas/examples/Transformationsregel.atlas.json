@@ -1,0 +1,84 @@
+{
+  "format": "knowledge-atlas",
+  "version": 2,
+  "networkKey": "transformationsregel-beispiel-v2",
+  "name": "Transformationsregel",
+  "icon": "↦",
+  "expressions": [
+    {
+      "id": "regel",
+      "text": "Transformationsregel",
+      "p": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ausgang",
+      "text": "Ausgangszustand",
+      "p": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "id": "ziel",
+      "text": "Zielzustand",
+      "p": [
+        -45,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "basis",
+      "text": "Basis",
+      "p": [
+        45,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "potenz",
+      "text": "Potenz",
+      "p": [
+        0,
+        -45,
+        0
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "r_anwendung",
+      "source": "regel",
+      "target": "ausgang",
+      "kind": "angewendet auf",
+      "direction": "directed"
+    },
+    {
+      "id": "r_erzeugung",
+      "source": "regel",
+      "target": "ziel",
+      "kind": "erzeugt",
+      "direction": "directed"
+    },
+    {
+      "id": "r_vereinigung",
+      "source": "regel",
+      "target": "basis",
+      "kind": "vereinigt",
+      "direction": "directed"
+    },
+    {
+      "id": "r_addition",
+      "source": "regel",
+      "target": "potenz",
+      "kind": "addiert",
+      "direction": "directed"
+    }
+  ]
+}
