@@ -7,7 +7,6 @@ Knowledge Atlas verbindet ein interaktives 3D-Wissensnetz mit Karteikarten. Du e
 <p align="center">
   <img src="https://i.imgur.com/l62S2Cq.jpeg" alt="In-App view" width="1000">
 </p>
-# Knowledge Atlas
 
 > [!WARNING]
 > **Update von einer Version mit Notizbuch:** Sichere deine Datenbank vor dem ersten Start der neuen Version und speichere wichtige Notizen und Bilder zusätzlich separat. Beim Umstieg auf Datenbankschema 6 werden Notizen und Bildanhänge aus der aktiven Datenbank entfernt. Eine alte Sicherung bleibt erhalten, aber die neue Version bietet kein Notizbuch mehr.
