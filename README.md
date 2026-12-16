@@ -49,7 +49,7 @@ Android-Nutzer, die von einer privaten Testversion wechseln, sollten vor der Ins
 
 Knowledge Atlas benötigt weder einen Account noch einen Cloud-Dienst oder eine Internetverbindung für den regulären Betrieb. Unter Windows und Linux werden persönliche Inhalte und Lernstände direkt im Programmordner in `data/kanji_atlas.sqlite3` gespeichert. Beende die Anwendung, bevor du den Ordner kopierst oder verschiebst.
 
-Über die Einstellungen kannst du vollständige SQLite-Sicherungen auf allen unterstützten Plattformen exportieren und wiederherstellen. Eine Wiederherstellung ersetzt den aktuellen Datenbankstand; sie ist keine inkrementelle Synchronisation. Atlas-Dateien übertragen Netzinhalte, nicht persönliche Lernstände. Übereinstimmende stabile Netz- und Notizschlüssel erlauben ergänzende Importe, ohne bestehende Notizen oder Lernstände zu überschreiben.
+Über die Einstellungen kannst du vollständige SQLite-Sicherungen auf allen unterstützten Plattformen exportieren und wiederherstellen. Eine Wiederherstellung ersetzt den aktuellen Datenbankstand. sie ist keine inkrementelle Synchronisation. Atlas-Dateien übertragen Netzinhalte, nicht persönliche Lernstände. Übereinstimmende stabile Netz- und Notizschlüssel erlauben ergänzende Importe, ohne bestehende Notizen oder Lernstände zu überschreiben.
 
 ## Lernkonzept
 
@@ -58,7 +58,7 @@ Knowledge Atlas unterscheidet zwei sich ergänzende Aspekte des Lernens:
 - **Verständnis:** Neue Konzepte mit bereits vorhandenem Wissen verbinden.
 - **Abrufbarkeit:** Den gezielten Abruf dieser Konzepte durch Wiederholung festigen.
 
-Das Wissensnetz macht die Verbindungen zwischen Konzepten sichtbar. FSRS übernimmt die Planung ihrer Wiederholungen. Welche Konzepte als Nächstes gelernt werden, entscheidest du selbst. Die dargestellten Abhängigkeiten sind eine Lernhilfe und bei Kanji keine Aussage über deren historische Etymologie.
+Das Wissensnetz macht die Verbindungen zwischen Konzepten sichtbar. FSRS übernimmt die Planung ihrer Wiederholungen. Welche Konzepte als Nächstes gelernt werden, entscheidest du selbst. 
 
 ## Entwicklung
 
@@ -77,7 +77,3 @@ python3 server.py
 Unter Linux lassen sich die Desktop-Pakete mit `bash DesktopAtlas/build_desktop.sh` erstellen. Dabei werden festgelegte Laufzeitpakete heruntergeladen. Android-Builds verwenden `AndroidAtlas/build.sh`, das Android SDK und ECJ. Das aktuelle Android-Build-Skript ist für Testsignaturen ausgelegt; eine öffentliche Veröffentlichung erfordert eine separat konfigurierte, privat verwahrte Release-Signatur.
 
 Bei Änderungen an der Oberfläche sind die Assets beider Projekte synchron zu halten.
-
-## Stand der Veröffentlichung
-
-Version 1.0.0 bringt den Funktionsumfang von Android 0.6.2 auf Windows und Linux. Das Linux-Paket und die zentralen Desktop-Arbeitsabläufe wurden getestet. Der Windows-Starter wurde plattformübergreifend kompiliert, jedoch noch nicht auf einem echten Windows-System ausgeführt. Die Android-Anwendung wurde kompiliert, für Tests signiert und mit einer simulierten Bridge geprüft.
