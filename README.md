@@ -1,79 +1,98 @@
-# Knowledge Atlas
+**Was weißt du schon – und wie hängt es zusammen?**
 
-**Entdecke, was du weißt. Erkenne, was du als Nächstes lernen kannst.**
+Knowledge Atlas verbindet ein interaktives 3D-Wissensnetz mit Karteikarten. Du entscheidest, welche Begriffe du lernen möchtest. Die App fragt dich nach ihrer Bedeutung und danach, wie sie miteinander verbunden sind. FSRS plant die Wiederholungen.
 
-Knowledge Atlas ist eine vollständig lokal nutzbare Lernanwendung, die interaktive 3D-Wissensnetze, persönliche Notizen und Spaced Repetition vereint. Statt einer starren Reihenfolge von Karteikarten erkundest du selbst die Zusammenhänge zwischen Wissenselementen und entscheidest, was du als Nächstes lernen möchtest.
-
-Ursprünglich als Lernwerkzeug für japanische Kanji entwickelt, eignet sich die Anwendung mittlerweile für beliebige Wissensgebiete.
+[Für Android, Windows oder Linux herunterladen](https://github.com/Ashikawa-P/Knowledge-Atlas/releases) · [Erste Schritte](#erste-schritte) · [Daten sichern](#daten-sichern-und-netze-teilen)
 
 <p align="center">
   <img src="https://i.imgur.com/l62S2Cq.jpeg" alt="In-App view" width="1000">
 </p>
+# Knowledge Atlas
 
-## Funktionen
+> [!WARNING]
+> **Update von einer Version mit Notizbuch:** Sichere deine Datenbank vor dem ersten Start der neuen Version und speichere wichtige Notizen und Bilder zusätzlich separat. Beim Umstieg auf Datenbankschema 6 werden Notizen und Bildanhänge aus der aktiven Datenbank entfernt. Eine alte Sicherung bleibt erhalten, aber die neue Version bietet kein Notizbuch mehr.
 
-- Interaktive dreidimensionale Wissensnetze mit farblich visualisiertem Lernfortschritt.
-- Integriertes Japanisch-Netz mit allen 2.136 Jōyō-Kanji, insgesamt 2.538 Zeichen und Bestandteilen sowie 5.006 Struktur- und Variantenbeziehungen.
-- Eigene Wissensnetze mit individuellen Symbolen, Wissensknoten und Abhängigkeiten.
-- Explorer zur Navigation zwischen Bestandteilen, Voraussetzungen und weiterführenden Konzepten.
-- Persönliche Markdown-Notizbücher mit Bildern, die auch auf der Kartenrückseite angezeigt werden.
-- Spaced Repetition mit FSRS-6, vier Bewertungsstufen und selbst gewählten neuen Lernkarten.
-- Optionale tägliche Lernvorschläge, pro Wissensnetz konfigurierbar (standardmäßig fünf).
-- Manuelle Markierung bereits beherrschter Wissenselemente.
-- Import und Export von Wissensnetzen im `.atlas.json`-Format sowie Ergänzung bestehender Netze anhand stabiler Schlüssel.
-- Vollständige SQLite-Sicherungen zur Übertragung zwischen Android, Windows und Linux.
+## Vom Begriff zur Verbindung
 
-Lernvorschläge bevorzugen passende Voraussetzungen. Sie können ignoriert werden und melden keine Karten automatisch zum Lernen an. Die Graphfarben basieren auf erfolgreichen Wiederholungen in Folge beziehungsweise manuellen Markierungen; sie sind kein wissenschaftlich validiertes Maß für Verständnis.
+Stell dir vor, du lernst gerade, was eine Transformationsregel ist. Du kannst die Definition wiedergeben. Kannst du auch erklären, worauf du die Regel anwendest und was dabei entsteht?
+
+Im Atlas kannst du das so festhalten:
+
+```text
+Transformationsregel ── angewendet auf ──▶ Ausgangszustand
+Transformationsregel ── erzeugt ─────────▶ Zielzustand
+```
+
+Jeder Knoten ist ein **Ausdruck**, zum Beispiel ein Begriff, ein Symbol oder ein Schriftzeichen. Du kannst ihm eine **Bedeutung** geben. Die Verbindung zwischen zwei Ausdrücken heißt **Relation**. Sie hat eine Bezeichnung und kann gerichtet oder ungerichtet sein.
+
+Aus diesem Netz entstehen unterschiedliche Fragen:
+
+| Karte | Was sollst du abrufen? | Beispiel |
+| --- | --- | --- |
+| Ausdruck | Den fehlenden Nachbarn | Transformationsregel → erzeugt → **?** |
+| Relation | Die Art und Richtung der Verbindung | Wie hängen Transformationsregel und Zielzustand zusammen? |
+| Bedeutung | Deine eigene Erklärung | Was ist eine Transformationsregel? |
+
+So kannst du unterscheiden, ob dir ein Begriff fehlt oder ob du den Zusammenhang noch nicht sicher erklären kannst.
+
+## Erste Schritte
+
+Öffne im **Explorer** das mitgelieferte Japanisch-Netz oder lege ein eigenes Wissensnetz an. Das Japanisch-Netz enthält alle 2.136 Jōyō-Kanji. Zusammen mit Bestandteilen und Varianten umfasst es 2.538 Ausdrücke und 5.006 Relationen.
+
+Wähle einen Ausdruck aus. Bei einem eigenen Ausdruck hinterlegst du zuerst eine Bedeutung oder verbindest ihn mit einem anderen Ausdruck. Mit **+ Lernen** nimmst du ihn in deine Wiederholungen auf. Für jede direkte Verbindung entstehen zwei Karten. Eine hinterlegte Bedeutung ergibt eine weitere Karte.
+
+Versuche beim Wiederholen, die Antwort vor dem Aufdecken selbst zu formulieren. Bewerte danach, wie gut du sie abrufen konntest. FSRS berechnet daraus den nächsten Wiederholungszeitpunkt.
+
+### Lernumfang anpassen
+
+Im Drei-Punkte-Menü des Ausdrucks findest du drei Optionen:
+
+| Option | Wirkung |
+| --- | --- |
+| **Nur Bedeutung lernen** | Du übst ausschließlich die Bedeutung. Vorhandene Verbindungskarten pausieren, ihre Lernhistorie bleibt erhalten. |
+| **Kapselung zulassen** | Sobald alle direkten Ausdrucks- und Relationskarten grün sind, fragt eine gemeinsame Karte das gesamte Umfeld ab. Die Bedeutung bleibt eine eigene Karte. |
+| **Komplett gelernt** | Du markierst den Ausdruck manuell als beherrscht. Ohne Kapselung pausiert das Lernpaket. Mit Kapselung kannst du die gemeinsame Karte sofort nutzen. |
+
+Die Farben zeigen, wie oft du eine Karte in Folge erfolgreich beantwortet hast. **Grün beginnt bei vier Erfolgen.** Kommt ein Ausdruck in mehreren Lernkontexten vor, zählt der niedrigste Stand, sofern du ihn nicht manuell als beherrscht markiert hast.
 
 ## Installation
 
-Lade unter **Releases** das Paket für dein Betriebssystem herunter.
+Lade unter [Releases](https://github.com/Ashikawa-P/Knowledge-Atlas/releases) das Paket für dein Gerät herunter. Die fertigen Desktop-Pakete enthalten Python bereits.
 
-| Plattform | Voraussetzungen | Start |
+| Plattform | Voraussetzung | Start |
 | --- | --- | --- |
-| Android | Android 8.0+ (API 26), aktuelle System WebView empfohlen | APK installieren |
-| Windows | x86-64, vorhandener Browser | ZIP entpacken und `Knowledge_Atlas.exe` ausführen |
-| Linux | x86-64, glibc, vorhandener Browser | tar.gz entpacken und `./Knowledge_Atlas` ausführen |
+| Android | Android 8.0 oder neuer | APK installieren und Knowledge Atlas öffnen |
+| Windows | x64 und ein Browser | ZIP vollständig entpacken und `Knowledge_Atlas.exe` starten |
+| Linux | x64, glibc und ein Browser | tar.gz entpacken und im entpackten Ordner `./Knowledge_Atlas` ausführen |
 
-Die Desktop-Pakete enthalten ihre eigene Python-Laufzeit. Eine zusätzliche Python-Installation oder die Installation von Python-Paketen ist nicht erforderlich. Die Oberfläche wird im vorhandenen Browser über einen ausschließlich lokal erreichbaren HTTP-Dienst geöffnet. Das Konsolenfenster bleibt während der Nutzung geöffnet.
+Unter Windows und Linux öffnet sich die Oberfläche im Browser. Der lokale Server läuft nur auf deinem Rechner. Lass das Konsolenfenster während der Nutzung geöffnet. Fehlt unter Linux das Ausführungsrecht, führe im Programmordner `chmod +x Knowledge_Atlas` aus.
 
-Falls unter Linux die Ausführungsrechte fehlen:
+## Daten sichern und Netze teilen
 
-```sh
-chmod +x Knowledge_Atlas Knowledge_Atlas.sh
-```
+Knowledge Atlas funktioniert offline, ohne Konto und ohne Cloud-Synchronisation. Für den Datenaustausch gibt es zwei Formate:
 
-Android-Nutzer, die von einer privaten Testversion wechseln, sollten vor der Installation einer anders signierten APK ihre Datenbank sichern.
+| Du möchtest … | Verwende … |
+| --- | --- |
+| ein Netz weitergeben oder ein vorhandenes ergänzen | **`.atlas.json`** für Ausdrücke, Bedeutungen, Positionen und Relationen ohne persönliche Lernhistorie |
+| auf einem anderen Gerät mit deinem Lernstand weiterlernen | **SQLite-Sicherung** über die Einstellungen für die gesamte Datenbank einschließlich Lernhistorie |
 
-## Daten und Portabilität
+Beim ergänzenden Atlas-Import erkennt die App zusammengehörige Netze und Ausdrücke an stabilen Schlüsseln. Vorhandene lokale Daten haben Vorrang. Eine SQLite-Wiederherstellung dagegen **ersetzt** den Datenbestand auf dem Zielgerät. Sichere ihn vorher, wenn du ihn behalten möchtest.
 
-Knowledge Atlas benötigt weder einen Account noch einen Cloud-Dienst oder eine Internetverbindung für den regulären Betrieb. Unter Windows und Linux werden persönliche Inhalte und Lernstände direkt im Programmordner in `data/kanji_atlas.sqlite3` gespeichert. Beende die Anwendung, bevor du den Ordner kopierst oder verschiebst.
-
-Über die Einstellungen kannst du vollständige SQLite-Sicherungen auf allen unterstützten Plattformen exportieren und wiederherstellen. Eine Wiederherstellung ersetzt den aktuellen Datenbankstand. sie ist keine inkrementelle Synchronisation. Atlas-Dateien übertragen Netzinhalte, nicht persönliche Lernstände. Übereinstimmende stabile Netz- und Notizschlüssel erlauben ergänzende Importe, ohne bestehende Notizen oder Lernstände zu überschreiben.
-
-## Lernkonzept
-
-Knowledge Atlas unterscheidet zwei sich ergänzende Aspekte des Lernens:
-
-- **Verständnis:** Neue Konzepte mit bereits vorhandenem Wissen verbinden.
-- **Abrufbarkeit:** Den gezielten Abruf dieser Konzepte durch Wiederholung festigen.
-
-Das Wissensnetz macht die Verbindungen zwischen Konzepten sichtbar. FSRS übernimmt die Planung ihrer Wiederholungen. Welche Konzepte als Nächstes gelernt werden, entscheidest du selbst. 
+Auf dem Desktop liegt die Datenbank unter `data/kanji_atlas.sqlite3` im Programmordner. Beende die Anwendung, bevor du den Ordner kopierst oder verschiebst.
 
 ## Entwicklung
 
-Android und Desktop verwenden dieselbe Oberfläche auf Basis von HTML, CSS, JavaScript und WebGL mit Canvas-Fallback.
+[AndroidAtlas](AndroidAtlas/) enthält die Android-App mit Java und SQLite. [DesktopAtlas](DesktopAtlas/) enthält das Python-Backend und die Go-Starter für Windows und Linux. Beide Varianten verwenden dieselbe Oberfläche aus HTML, CSS und JavaScript. Änderungen an den Web-Assets müssen in beiden Projekten synchron gehalten werden.
 
-- `AndroidAtlas/` – Android-Anwendung, Java, SQLite, Build-Skript, Assets und Tests.
-- `DesktopAtlas/` – Python-/SQLite-Backend, Go-Starter, Assets, Beispiele und Tests.
-
-Details zu den Build-Voraussetzungen und Befehlen stehen in den plattformspezifischen README-Dateien. Die Desktop-Anwendung kann auch mit installiertem Python 3.11+ und SQLite aus dem Quellcode gestartet werden:
+Desktop aus dem Quellcode mit Python 3.11 oder neuer und SQLite starten:
 
 ```sh
 cd DesktopAtlas
 python3 server.py
 ```
 
-Unter Linux lassen sich die Desktop-Pakete mit `bash DesktopAtlas/build_desktop.sh` erstellen. Dabei werden festgelegte Laufzeitpakete heruntergeladen. Android-Builds verwenden `AndroidAtlas/build.sh`, das Android SDK und ECJ. Das aktuelle Android-Build-Skript ist für Testsignaturen ausgelegt; eine öffentliche Veröffentlichung erfordert eine separat konfigurierte, privat verwahrte Release-Signatur.
+Die Build-Skripte liegen unter [AndroidAtlas/build.sh](AndroidAtlas/build.sh) und [DesktopAtlas/build_desktop.sh](DesktopAtlas/build_desktop.sh).
 
-Bei Änderungen an der Oberfläche sind die Assets beider Projekte synchron zu halten.
+## Lizenz
+
+Für den Projektcode gilt die [Unlicense](LICENSE). Hinweise zu verwendeten Daten, Schriftarten und Bibliotheken stehen in den [Third-Party Notices](THIRD_PARTY_NOTICES.md).
