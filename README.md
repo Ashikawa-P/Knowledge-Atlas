@@ -22,6 +22,7 @@ Transformationsregel ── angewendet auf ──▶ Ausgangszustand
 Transformationsregel ── erzeugt ─────────▶ Zielzustand
 Transformationsregel ── addiert ─────────▶ Potenzen
 Transformationsregel ── führt zusammen ──▶ Basis
+
 ```
 
 Jeder Knoten ist ein **Ausdruck**, zum Beispiel ein Begriff, ein Symbol oder ein Schriftzeichen. Du kannst ihm eine **Bedeutung** geben. Die Verbindung zwischen zwei Ausdrücken heißt **Relation**. Sie hat eine Bezeichnung und kann gerichtet oder ungerichtet sein.
